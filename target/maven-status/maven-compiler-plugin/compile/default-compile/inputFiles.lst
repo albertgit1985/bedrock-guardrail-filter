@@ -1,0 +1,9 @@
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/BedrockGuardrail.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/GuardrailConfig.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/GuardrailFilter.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/GuardrailLogRecord.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/GuardrailResult.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/TestMain.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/logging/CloudWatchLogWriter.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/logging/LogRecordBuilder.java
+/Users/ihajiang/Desktop/bedrock-guardrail-filter/src/main/java/com/aws/guardrail/filter/logging/S3LogWriter.java

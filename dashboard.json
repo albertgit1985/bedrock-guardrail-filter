@@ -1,0 +1,193 @@
+{
+    "widgets": [
+        {
+            "height": 2,
+            "width": 24,
+            "y": 0,
+            "x": 0,
+            "type": "text",
+            "properties": {
+                "markdown": "# Bedrock Guardrails 监控看板\nCloudWatch Metrics（自动采集） + 应用日志（CloudWatch Logs Insights）"
+            }
+        },
+        {
+            "height": 6,
+            "width": 8,
+            "y": 2,
+            "x": 0,
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [ "AWS/Bedrock/Guardrails", "Invocations", "Operation", "ApplyGuardrail", { "stat": "Sum", "label": "Total Invocations" } ],
+                    [ ".", "InvocationsIntervened", "Operation", "ApplyGuardrail", { "stat": "Sum", "label": "Intervened" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "eu-west-2",
+                "title": "调用量 & 拦截量",
+                "period": 300
+            }
+        },
+        {
+            "height": 6,
+            "width": 8,
+            "y": 2,
+            "x": 8,
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [ { "expression": "(m2/m1)*100", "label": "Block Rate %", "id": "e1" } ],
+                    [ "AWS/Bedrock/Guardrails", "Invocations", "Operation", "ApplyGuardrail", { "stat": "Sum", "id": "m1", "visible": false } ],
+                    [ ".", "InvocationsIntervened", "Operation", "ApplyGuardrail", { "stat": "Sum", "id": "m2", "visible": false } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "eu-west-2",
+                "title": "拦截率 %",
+                "period": 300,
+                "yAxis": { "left": { "min": 0, "max": 100 } }
+            }
+        },
+        {
+            "height": 6,
+            "width": 8,
+            "y": 2,
+            "x": 16,
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [ "AWS/Bedrock/Guardrails", "InvocationLatency", "Operation", "ApplyGuardrail", { "stat": "Average", "label": "Avg" } ],
+                    [ "...", { "stat": "p95", "label": "P95" } ],
+                    [ "...", { "stat": "p99", "label": "P99" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "eu-west-2",
+                "title": "延迟 (ms)",
+                "period": 300
+            }
+        },
+        {
+            "height": 6,
+            "width": 8,
+            "y": 8,
+            "x": 0,
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [ "AWS/Bedrock/Guardrails", "InvocationsIntervened", "GuardrailPolicyType", "ContentPolicy", "Operation", "ApplyGuardrail", { "stat": "Sum", "label": "Content" } ],
+                    [ "...", "TopicPolicy", ".", ".", { "stat": "Sum", "label": "Topic" } ],
+                    [ "...", "WordPolicy", ".", ".", { "stat": "Sum", "label": "Word" } ],
+                    [ "...", "SensitiveInformationPolicy", ".", ".", { "stat": "Sum", "label": "SensitiveInfo" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": true,
+                "region": "eu-west-2",
+                "title": "按策略类型拦截分布",
+                "period": 300
+            }
+        },
+        {
+            "height": 6,
+            "width": 8,
+            "y": 8,
+            "x": 8,
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [ "AWS/Bedrock/Guardrails", "Invocations", "GuardrailContentSource", "Input", "Operation", "ApplyGuardrail", { "stat": "Sum", "label": "Input" } ],
+                    [ "...", "Output", ".", ".", { "stat": "Sum", "label": "Output" } ]
+                ],
+                "view": "bar",
+                "stacked": false,
+                "region": "eu-west-2",
+                "title": "Input vs Output 调用量",
+                "period": 300
+            }
+        },
+        {
+            "height": 6,
+            "width": 8,
+            "y": 8,
+            "x": 16,
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [ "AWS/Bedrock/Guardrails", "InvocationLatency", "GuardrailArn", "arn:aws:bedrock:eu-west-2:208731216009:guardrail/sr1byxyle8ko", "GuardrailVersion", "DRAFT", { "stat": "Average", "label": "Avg Latency" } ],
+                    [ "...", { "stat": "p95", "label": "P95 Latency" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "eu-west-2",
+                "title": "Guardrail 延迟（按 ARN）",
+                "period": 300
+            }
+        },
+        {
+            "height": 2,
+            "width": 24,
+            "y": 14,
+            "x": 0,
+            "type": "text",
+            "properties": {
+                "markdown": "## 应用日志分析（Logs Insights）\n来源：Java SDK 写入 CloudWatch Logs `/app/guardrail-assessments`"
+            }
+        },
+        {
+            "height": 6,
+            "width": 12,
+            "y": 16,
+            "x": 0,
+            "type": "log",
+            "properties": {
+                "query": "SOURCE '/app/guardrail-assessments'\n| stats count(*) as total, sum(action='GUARDRAIL_INTERVENED') as blocked by bin(1h) as time_bucket\n| sort time_bucket desc",
+                "region": "eu-west-2",
+                "stacked": false,
+                "view": "table",
+                "title": "每小时拦截率统计"
+            }
+        },
+        {
+            "height": 6,
+            "width": 12,
+            "y": 16,
+            "x": 12,
+            "type": "log",
+            "properties": {
+                "query": "SOURCE '/app/guardrail-assessments'\n| filter action = 'GUARDRAIL_INTERVENED'\n| stats count(*) as count by coalesce(content_policy_type, topic_policy_name, sensitive_info_type, 'OTHER') as policy_type\n| sort count desc",
+                "region": "eu-west-2",
+                "stacked": false,
+                "view": "pie",
+                "title": "拦截策略类型分布"
+            }
+        },
+        {
+            "height": 8,
+            "width": 24,
+            "y": 22,
+            "x": 0,
+            "type": "log",
+            "properties": {
+                "query": "SOURCE '/app/guardrail-assessments'\n| filter action = 'GUARDRAIL_INTERVENED'\n| fields @timestamp, input_text, action_reason, content_policy_type, content_policy_confidence, topic_policy_name, sensitive_info_type, word_policy_match, latency_ms\n| sort @timestamp desc\n| limit 30",
+                "region": "eu-west-2",
+                "stacked": false,
+                "view": "table",
+                "title": "最近被拦截的内容详情"
+            }
+        },
+        {
+            "height": 6,
+            "width": 24,
+            "y": 30,
+            "x": 0,
+            "type": "log",
+            "properties": {
+                "query": "SOURCE '/app/guardrail-assessments'\n| stats avg(latency_ms) as avg_latency, pct(latency_ms, 95) as p95_latency, pct(latency_ms, 99) as p99_latency by bin(1h) as time_bucket\n| sort time_bucket desc",
+                "region": "eu-west-2",
+                "stacked": false,
+                "view": "timeSeries",
+                "title": "应用侧延迟趋势 (Avg / P95 / P99)"
+            }
+        }
+    ]
+}
