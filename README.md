@@ -76,7 +76,7 @@ mvn clean install -DskipTests
 
 ```java
 import com.aws.guardrail.filter.BedrockGuardrail;
-import com.aws.guardrail.filter.model.GuardrailResult;
+import com.aws.guardrail.filter.GuardrailResult;
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 
@@ -285,11 +285,13 @@ bedrock-guardrail-filter/
 ├── README.md
 ├── dashboard.json                   # CloudWatch Dashboard 定义
 └── src/main/java/com/aws/guardrail/filter/
-    ├── BedrockGuardrail.java        # 入口类
+    ├── BedrockGuardrail.java        # 入口类（Builder 模式）
     ├── GuardrailConfig.java         # 配置类
-    ├── GuardrailFilter.java         # 核心逻辑：API 调用 + S3/CW 写入
-    ├── CloudWatchLogWriter.java     # CloudWatch Logs 写入封装
-    └── model/
-        ├── GuardrailResult.java     # 过滤结果
-        └── GuardrailLogRecord.java  # 日志结构
+    ├── GuardrailFilter.java         # API 调用 + 日志分发
+    ├── GuardrailResult.java         # 过滤结果
+    ├── GuardrailLogRecord.java      # 结构化日志记录
+    └── logging/                     # 日志写入层
+        ├── LogRecordBuilder.java    # 响应解析 + 策略提取
+        ├── S3LogWriter.java         # S3 写入（Hive 分区）
+        └── CloudWatchLogWriter.java # CloudWatch Logs 写入
 ```
