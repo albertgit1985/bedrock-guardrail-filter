@@ -106,24 +106,6 @@
             }
         },
         {
-            "height": 6,
-            "width": 8,
-            "y": 8,
-            "x": 16,
-            "type": "metric",
-            "properties": {
-                "metrics": [
-                    [ "AWS/Bedrock/Guardrails", "InvocationLatency", "GuardrailArn", "arn:aws:bedrock:eu-west-2:208731216009:guardrail/sr1byxyle8ko", "GuardrailVersion", "DRAFT", { "stat": "Average", "label": "Avg Latency" } ],
-                    [ "...", { "stat": "p95", "label": "P95 Latency" } ]
-                ],
-                "view": "timeSeries",
-                "stacked": false,
-                "region": "eu-west-2",
-                "title": "Guardrail 延迟（按 ARN）",
-                "period": 300
-            }
-        },
-        {
             "height": 2,
             "width": 24,
             "y": 14,
